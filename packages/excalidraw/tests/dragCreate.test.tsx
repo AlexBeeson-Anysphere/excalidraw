@@ -88,7 +88,7 @@ describe("Test dragCreate", () => {
       fireEvent.pointerUp(canvas);
 
       expect(renderInteractiveScene.mock.calls.length).toMatchInlineSnapshot(
-        `5`,
+        `6`,
       );
       expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`5`);
 
@@ -123,7 +123,7 @@ describe("Test dragCreate", () => {
       fireEvent.pointerUp(canvas);
 
       expect(renderInteractiveScene.mock.calls.length).toMatchInlineSnapshot(
-        `5`,
+        `6`,
       );
       expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`5`);
       expect(h.state.selectionElement).toBeNull();
@@ -137,6 +137,53 @@ describe("Test dragCreate", () => {
 
       expect(h.elements.length).toMatchSnapshot();
       h.elements.forEach((element) => expect(element).toMatchSnapshot());
+    });
+
+    it("triangle", async () => {
+      const { getByToolName, container } = await render(<Excalidraw />);
+      const tool = getByToolName("triangle");
+      fireEvent.click(tool);
+
+      const canvas = container.querySelector("canvas.interactive")!;
+
+      fireEvent.pointerDown(canvas, { clientX: 30, clientY: 20 });
+      fireEvent.pointerMove(canvas, { clientX: 60, clientY: 70 });
+      fireEvent.pointerUp(canvas);
+
+      expect(h.elements.length).toEqual(1);
+      expect(h.elements[0].type).toEqual("triangle");
+      expect(h.elements[0].width).toEqual(30);
+      expect(h.elements[0].height).toEqual(50);
+    });
+
+    it("hexagon", async () => {
+      const { getByToolName, container } = await render(<Excalidraw />);
+      const tool = getByToolName("hexagon");
+      fireEvent.click(tool);
+
+      const canvas = container.querySelector("canvas.interactive")!;
+
+      fireEvent.pointerDown(canvas, { clientX: 30, clientY: 20 });
+      fireEvent.pointerMove(canvas, { clientX: 60, clientY: 70 });
+      fireEvent.pointerUp(canvas);
+
+      expect(h.elements.length).toEqual(1);
+      expect(h.elements[0].type).toEqual("hexagon");
+    });
+
+    it("star", async () => {
+      const { getByToolName, container } = await render(<Excalidraw />);
+      const tool = getByToolName("star");
+      fireEvent.click(tool);
+
+      const canvas = container.querySelector("canvas.interactive")!;
+
+      fireEvent.pointerDown(canvas, { clientX: 30, clientY: 20 });
+      fireEvent.pointerMove(canvas, { clientX: 60, clientY: 70 });
+      fireEvent.pointerUp(canvas);
+
+      expect(h.elements.length).toEqual(1);
+      expect(h.elements[0].type).toEqual("star");
     });
 
     it("arrow", async () => {
@@ -260,7 +307,7 @@ describe("Test dragCreate", () => {
       fireEvent.pointerUp(canvas);
 
       expect(renderInteractiveScene.mock.calls.length).toMatchInlineSnapshot(
-        `5`,
+        `6`,
       );
       expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`5`);
       expect(h.state.selectionElement).toBeNull();
@@ -282,7 +329,7 @@ describe("Test dragCreate", () => {
       fireEvent.pointerUp(canvas);
 
       expect(renderInteractiveScene.mock.calls.length).toMatchInlineSnapshot(
-        `5`,
+        `6`,
       );
       expect(renderStaticScene.mock.calls.length).toMatchInlineSnapshot(`5`);
       expect(h.state.selectionElement).toBeNull();

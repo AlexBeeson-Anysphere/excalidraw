@@ -533,14 +533,28 @@ describe("restoreElements", () => {
   });
 
   it("should restore correctly with rectangle, ellipse and diamond elements", () => {
-    const types = ["rectangle", "ellipse", "diamond"];
+    const types = [
+      "rectangle",
+      "ellipse",
+      "diamond",
+      "triangle",
+      "hexagon",
+      "star",
+    ];
 
     const elements: ExcalidrawElement[] = [];
     let idCount = 0;
     types.forEach((elType) => {
       idCount += 1;
       const element = API.createElement({
-        type: elType as "rectangle" | "ellipse" | "diamond" | "embeddable",
+        type: elType as
+          | "rectangle"
+          | "ellipse"
+          | "diamond"
+          | "triangle"
+          | "hexagon"
+          | "star"
+          | "embeddable",
         id: idCount.toString(),
         fillStyle: "cross-hatch",
         strokeWidth: 2,
@@ -571,6 +585,18 @@ describe("restoreElements", () => {
       versionNonce: expect.any(Number),
     });
     expect(restoredElements[2]).toMatchSnapshot({
+      seed: expect.any(Number),
+      versionNonce: expect.any(Number),
+    });
+    expect(restoredElements[3]).toMatchSnapshot({
+      seed: expect.any(Number),
+      versionNonce: expect.any(Number),
+    });
+    expect(restoredElements[4]).toMatchSnapshot({
+      seed: expect.any(Number),
+      versionNonce: expect.any(Number),
+    });
+    expect(restoredElements[5]).toMatchSnapshot({
       seed: expect.any(Number),
       versionNonce: expect.any(Number),
     });

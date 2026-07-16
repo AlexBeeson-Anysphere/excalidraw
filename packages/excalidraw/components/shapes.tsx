@@ -5,6 +5,9 @@ import {
   RectangleIcon,
   DiamondIcon,
   EllipseIcon,
+  TriangleIcon,
+  HexagonIcon,
+  StarIcon,
   ArrowIcon,
   LineIcon,
   FreedrawIcon,
@@ -15,7 +18,22 @@ import {
   handIcon,
 } from "./icons";
 
+import {
+  GENERIC_CLOSED_SHAPE_TYPES,
+  findGenericClosedShapeByKey,
+  type GenericClosedShapeType,
+} from "./genericShapeTools";
+
 import type { AppClassProperties } from "../types";
+
+export {
+  GENERIC_CLOSED_SHAPE_TOOLS,
+  GENERIC_CLOSED_SHAPE_TYPES,
+  findGenericClosedShapeByKey,
+  getGenericClosedShapeTool,
+  isGenericClosedShapeType,
+} from "./genericShapeTools";
+export type { GenericClosedShapeType } from "./genericShapeTools";
 
 export const SHAPES = [
   {
@@ -40,7 +58,7 @@ export const SHAPES = [
     key: KEYS.R,
     numericKey: KEYS["2"],
     fillable: true,
-    toolbar: true,
+    toolbar: false,
   },
   {
     icon: DiamondIcon,
@@ -48,7 +66,7 @@ export const SHAPES = [
     key: KEYS.D,
     numericKey: KEYS["3"],
     fillable: true,
-    toolbar: true,
+    toolbar: false,
   },
   {
     icon: EllipseIcon,
@@ -56,7 +74,31 @@ export const SHAPES = [
     key: KEYS.O,
     numericKey: KEYS["4"],
     fillable: true,
-    toolbar: true,
+    toolbar: false,
+  },
+  {
+    icon: TriangleIcon,
+    value: "triangle",
+    key: null,
+    numericKey: null,
+    fillable: true,
+    toolbar: false,
+  },
+  {
+    icon: HexagonIcon,
+    value: "hexagon",
+    key: null,
+    numericKey: null,
+    fillable: true,
+    toolbar: false,
+  },
+  {
+    icon: StarIcon,
+    value: "star",
+    key: null,
+    numericKey: null,
+    fillable: true,
+    toolbar: false,
   },
   {
     icon: ArrowIcon,
@@ -130,7 +172,12 @@ export const getToolbarTools = (app: AppClassProperties) => {
 };
 
 export const findShapeByKey = (key: string, app: AppClassProperties) => {
-  const shape = getToolbarTools(app).find((shape, index) => {
+  const genericShape = findGenericClosedShapeByKey(key, app);
+  if (genericShape) {
+    return genericShape;
+  }
+
+  const shape = getToolbarTools(app).find((shape) => {
     return (
       (shape.numericKey != null && key === shape.numericKey.toString()) ||
       (shape.key &&
@@ -141,3 +188,8 @@ export const findShapeByKey = (key: string, app: AppClassProperties) => {
   });
   return shape?.value || null;
 };
+
+export const isGenericClosedShapeToolbarValue = (
+  value: string,
+): value is GenericClosedShapeType =>
+  GENERIC_CLOSED_SHAPE_TYPES.has(value as GenericClosedShapeType);

@@ -10,6 +10,12 @@
     box-shadow: var(--shadow-island);
     padding: 0.5rem;
     z-index: var(--zIndex-layerUI);
+
+    &.generic-shape-picker--mobile {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-width: 11rem;
+    }
   }
 
   &:focus {

@@ -2518,9 +2518,21 @@ type Side =
   | "bottom-left"
   | "left"
   | "top-left";
-type ShapeType = "rectangle" | "ellipse" | "diamond";
+type ShapeType =
+  | "rectangle"
+  | "ellipse"
+  | "diamond"
+  | "triangle"
+  | "hexagon"
+  | "star";
 const getShapeType = (element: ExcalidrawBindableElement): ShapeType => {
-  if (element.type === "ellipse" || element.type === "diamond") {
+  if (
+    element.type === "ellipse" ||
+    element.type === "diamond" ||
+    element.type === "triangle" ||
+    element.type === "hexagon" ||
+    element.type === "star"
+  ) {
     return element.type;
   }
   return "rectangle";
@@ -2570,6 +2582,35 @@ const SHAPE_CONFIGS: Record<ShapeType, SectorConfig[]> = {
     { centerAngle: 225, sectorWidth: 75, side: "top-left" },
     { centerAngle: 270, sectorWidth: 15, side: "top" },
     { centerAngle: 315, sectorWidth: 75, side: "top-right" },
+  ],
+
+  triangle: [
+    { centerAngle: 270, sectorWidth: 20, side: "top" },
+    { centerAngle: 45, sectorWidth: 20, side: "bottom-right" },
+    { centerAngle: 135, sectorWidth: 20, side: "bottom-left" },
+    { centerAngle: 0, sectorWidth: 70, side: "right" },
+    { centerAngle: 90, sectorWidth: 70, side: "bottom" },
+    { centerAngle: 180, sectorWidth: 70, side: "left" },
+  ],
+
+  hexagon: [
+    { centerAngle: 90, sectorWidth: 15, side: "top" },
+    { centerAngle: 30, sectorWidth: 15, side: "top-right" },
+    { centerAngle: -30, sectorWidth: 15, side: "bottom-right" },
+    { centerAngle: -90, sectorWidth: 15, side: "bottom" },
+    { centerAngle: -150, sectorWidth: 15, side: "bottom-left" },
+    { centerAngle: 150, sectorWidth: 15, side: "top-left" },
+  ],
+
+  star: [
+    { centerAngle: 90, sectorWidth: 12, side: "top" },
+    { centerAngle: 54, sectorWidth: 12, side: "top-right" },
+    { centerAngle: 18, sectorWidth: 12, side: "right" },
+    { centerAngle: -18, sectorWidth: 12, side: "bottom-right" },
+    { centerAngle: -54, sectorWidth: 12, side: "bottom" },
+    { centerAngle: -90, sectorWidth: 12, side: "bottom-left" },
+    { centerAngle: -126, sectorWidth: 12, side: "left" },
+    { centerAngle: -162, sectorWidth: 12, side: "top-left" },
   ],
 };
 

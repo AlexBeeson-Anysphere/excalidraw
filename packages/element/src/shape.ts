@@ -13,6 +13,7 @@ import {
 import {
   pointFrom,
   pointDistance,
+  polygon,
   type LocalPoint,
   pointRotateRads,
 } from "@excalidraw/math";
@@ -63,6 +64,11 @@ import {
   getElementAbsoluteCoords,
 } from "./bounds";
 import { shouldTestInside } from "./collision";
+import {
+  buildRegularPolygonPath,
+  getRegularPolygonGlobalPoints,
+  getRegularPolygonLocalPoints,
+} from "./regularPolygonShapes";
 
 import type {
   ExcalidrawElement,
@@ -228,6 +234,9 @@ export const generateRoughOptions = (
     case "iframe":
     case "embeddable":
     case "diamond":
+    case "triangle":
+    case "hexagon":
+    case "star":
     case "ellipse": {
       options.fillStyle = element.fillStyle;
       options.fill = isTransparent(element.backgroundColor)
@@ -858,6 +867,27 @@ const _generateElementShape = (
       }
       return shape;
     }
+    case "triangle":
+    case "hexagon":
+    case "star": {
+      let shape: ElementShapes[typeof element.type];
+      const points = getRegularPolygonLocalPoints(element);
+      const roughOptions = generateRoughOptions(
+        element,
+        !!element.roundness,
+        isDarkMode,
+      );
+
+      if (element.roundness) {
+        shape = generator.path(buildRegularPolygonPath(element), roughOptions);
+      } else {
+        shape = generator.polygon(
+          points.map((point) => [point[0], point[1]]),
+          roughOptions,
+        );
+      }
+      return shape;
+    }
     case "ellipse": {
       const shape: ElementShapes[typeof element.type] = generator.ellipse(
         element.width / 2,
@@ -1081,6 +1111,15 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
     case "text":
     case "selection":
       return getPolygonShape(element);
+    case "triangle":
+    case "hexagon":
+    case "star": {
+      const points = getRegularPolygonGlobalPoints(element);
+      return {
+        type: "polygon",
+        data: polygon(...points),
+      } as GeometricShape<Point>;
+    }
     case "arrow":
     case "line": {
       const roughShape = ShapeCache.generateElementShape(element, null)[0];

@@ -51,7 +51,8 @@ import { useTextEditorFocus } from "../hooks/useTextEditorFocus";
 
 import { actionToggleViewMode } from "../actions/actionToggleViewMode";
 
-import { getToolbarTools } from "./shapes";
+import { getToolbarTools, isGenericClosedShapeToolbarValue } from "./shapes";
+import { GenericShapePicker } from "./GenericShapePicker";
 
 import "./Actions.scss";
 
@@ -1077,11 +1078,27 @@ export const ShapesSwitcher = ({
   const embeddableToolSelected = activeTool.type === "embeddable";
 
   const { TTDDialogTriggerTunnel } = useTunnels();
+  let genericShapePickerRendered = false;
 
   return (
     <>
       {getToolbarTools(app).map(
         ({ value, icon, key, numericKey, fillable, toolbar }) => {
+          if (isGenericClosedShapeToolbarValue(value)) {
+            if (genericShapePickerRendered) {
+              return null;
+            }
+            genericShapePickerRendered = true;
+            return (
+              <GenericShapePicker
+                key="generic-shape-picker"
+                app={app}
+                activeTool={activeTool}
+                setAppState={setAppState}
+              />
+            );
+          }
+
           if (
             toolbar === false ||
             UIOptions.tools?.[

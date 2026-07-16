@@ -15,16 +15,14 @@ import { HandButton } from "./HandButton";
 import { ToolButton } from "./ToolButton";
 import DropdownMenu from "./dropdownMenu/DropdownMenu";
 import { ToolPopover } from "./ToolPopover";
-
+import { GenericShapePicker } from "./GenericShapePicker";
+import { isGenericClosedShapeType } from "./genericShapeTools";
 import {
   SelectionIcon,
   FreedrawIcon,
   EraserIcon,
-  RectangleIcon,
   ArrowIcon,
   extraToolsIcon,
-  DiamondIcon,
-  EllipseIcon,
   LineIcon,
   TextIcon,
   ImageIcon,
@@ -40,24 +38,6 @@ import "./ToolIcon.scss";
 import "./MobileToolBar.scss";
 
 import type { AppClassProperties, ToolType, UIAppState } from "../types";
-
-const SHAPE_TOOLS = [
-  {
-    type: "rectangle",
-    icon: RectangleIcon,
-    title: capitalizeString(t("toolBar.rectangle")),
-  },
-  {
-    type: "diamond",
-    icon: DiamondIcon,
-    title: capitalizeString(t("toolBar.diamond")),
-  },
-  {
-    type: "ellipse",
-    icon: EllipseIcon,
-    title: capitalizeString(t("toolBar.ellipse")),
-  },
-] as const;
 
 const SELECTION_TOOLS = [
   {
@@ -94,23 +74,15 @@ export const MobileToolBar = ({
 }: MobileToolBarProps) => {
   const activeTool = app.state.activeTool;
   const [isOtherShapesMenuOpen, setIsOtherShapesMenuOpen] = useState(false);
-  const [lastActiveGenericShape, setLastActiveGenericShape] = useState<
-    "rectangle" | "diamond" | "ellipse"
-  >("rectangle");
   const [lastActiveLinearElement, setLastActiveLinearElement] = useState<
     "arrow" | "line"
   >("arrow");
 
-  // keep lastActiveGenericShape in sync with active tool if user switches via other UI
   useEffect(() => {
-    if (
-      activeTool.type === "rectangle" ||
-      activeTool.type === "diamond" ||
-      activeTool.type === "ellipse"
-    ) {
-      setLastActiveGenericShape(activeTool.type);
+    if (isGenericClosedShapeType(activeTool.type)) {
+      setAppState({ lastUsedGenericShape: activeTool.type });
     }
-  }, [activeTool.type]);
+  }, [activeTool.type, setAppState]);
 
   // keep lastActiveLinearElement in sync with active tool if user switches via other UI
   useEffect(() => {
@@ -261,39 +233,11 @@ export const MobileToolBar = ({
         onChange={() => handleToolChange("eraser")}
       />
 
-      {/* Rectangle */}
-      <ToolPopover
+      <GenericShapePicker
         app={app}
-        options={SHAPE_TOOLS}
         activeTool={activeTool}
-        defaultOption={lastActiveGenericShape}
-        namePrefix="shapeType"
-        title={capitalizeString(
-          t(
-            lastActiveGenericShape === "rectangle"
-              ? "toolBar.rectangle"
-              : lastActiveGenericShape === "diamond"
-              ? "toolBar.diamond"
-              : lastActiveGenericShape === "ellipse"
-              ? "toolBar.ellipse"
-              : "toolBar.rectangle",
-          ),
-        )}
-        data-testid="toolbar-rectangle"
-        onToolChange={(type: string) => {
-          if (
-            type === "rectangle" ||
-            type === "diamond" ||
-            type === "ellipse"
-          ) {
-            setLastActiveGenericShape(type);
-            app.setActiveTool({ type });
-          }
-        }}
-        displayedOption={
-          SHAPE_TOOLS.find((tool) => tool.type === lastActiveGenericShape) ||
-          SHAPE_TOOLS[0]
-        }
+        setAppState={setAppState}
+        popoverSide="bottom"
       />
 
       {/* Arrow/Line */}

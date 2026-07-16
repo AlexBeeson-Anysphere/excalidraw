@@ -33,6 +33,8 @@ type ToolPopoverProps = {
   onToolChange: (type: string) => void;
   displayedOption: ToolOption;
   fillable?: boolean;
+  popoverSide?: "top" | "bottom";
+  popoverClassName?: string;
 };
 
 export const ToolPopover = ({
@@ -47,6 +49,8 @@ export const ToolPopover = ({
   onToolChange,
   displayedOption,
   fillable = false,
+  popoverSide = "top",
+  popoverClassName,
 }: ToolPopoverProps) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const currentType = activeTool.type;
@@ -91,7 +95,8 @@ export const ToolPopover = ({
       </Popover.Trigger>
 
       <Popover.Content
-        className="tool-popover-content"
+        className={clsx("tool-popover-content", popoverClassName)}
+        side={popoverSide}
         sideOffset={SIDE_OFFSET}
         collisionBoundary={container ?? undefined}
       >

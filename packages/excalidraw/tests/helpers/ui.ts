@@ -23,6 +23,14 @@ import {
 } from "@excalidraw/element";
 import { KEYS, arrayToMap, getLineHeight } from "@excalidraw/common";
 
+import {
+  act as rtlAct,
+  fireEvent as rtlFireEvent,
+  queries,
+} from "@testing-library/react";
+
+import { TOOL_TYPE } from "@excalidraw/common";
+
 import type { GlobalPoint, LocalPoint, Radians } from "@excalidraw/math";
 
 import type { TransformHandleType } from "@excalidraw/element";
@@ -448,7 +456,35 @@ type Element<T extends DrawingToolName> = T extends "line" | "freedraw"
 
 export class UI {
   static clickTool = (toolName: ToolType | "lock") => {
-    fireEvent.click(GlobalTestState.renderResult.getByToolName(toolName));
+    const { container, getAllByToolName } = GlobalTestState.renderResult;
+    const genericClosedShapeTools = new Set<ToolType>([
+      "rectangle",
+      "diamond",
+      "ellipse",
+      "triangle",
+      "hexagon",
+      "star",
+    ]);
+
+    if (
+      toolName !== "lock" &&
+      genericClosedShapeTools.has(toolName) &&
+      queries.queryAllByTestId(container, `toolbar-${TOOL_TYPE[toolName]}`)
+        .length === 0
+    ) {
+      const triggers = queries.queryAllByTestId(
+        container,
+        "toolbar-generic-shape",
+      );
+      if (triggers.length > 0) {
+        rtlAct(() => {
+          rtlFireEvent.pointerDown(triggers[0]);
+        });
+      }
+    }
+
+    const tools = getAllByToolName(toolName);
+    fireEvent.click(tools[0]);
   };
 
   static clickLabeledElement = (label: string) => {

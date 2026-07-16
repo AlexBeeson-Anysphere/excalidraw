@@ -208,6 +208,120 @@ exports[`restoreElements > should restore correctly with rectangle, ellipse and 
 }
 `;
 
+exports[`restoreElements > should restore correctly with rectangle, ellipse and diamond elements 4`] = `
+{
+  "angle": 0,
+  "backgroundColor": "blue",
+  "boundElements": [],
+  "customData": undefined,
+  "fillStyle": "cross-hatch",
+  "frameId": null,
+  "groupIds": [
+    "1",
+    "2",
+    "3",
+  ],
+  "height": 200,
+  "id": "4",
+  "index": "a3",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 10,
+  "roughness": 2,
+  "roundness": {
+    "type": 3,
+  },
+  "seed": Any<Number>,
+  "strokeColor": "red",
+  "strokeStyle": "dashed",
+  "strokeWidth": 2,
+  "type": "triangle",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 100,
+  "x": 10,
+  "y": 20,
+}
+`;
+
+exports[`restoreElements > should restore correctly with rectangle, ellipse and diamond elements 5`] = `
+{
+  "angle": 0,
+  "backgroundColor": "blue",
+  "boundElements": [],
+  "customData": undefined,
+  "fillStyle": "cross-hatch",
+  "frameId": null,
+  "groupIds": [
+    "1",
+    "2",
+    "3",
+  ],
+  "height": 200,
+  "id": "5",
+  "index": "a4",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 10,
+  "roughness": 2,
+  "roundness": {
+    "type": 3,
+  },
+  "seed": Any<Number>,
+  "strokeColor": "red",
+  "strokeStyle": "dashed",
+  "strokeWidth": 2,
+  "type": "hexagon",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 100,
+  "x": 10,
+  "y": 20,
+}
+`;
+
+exports[`restoreElements > should restore correctly with rectangle, ellipse and diamond elements 6`] = `
+{
+  "angle": 0,
+  "backgroundColor": "blue",
+  "boundElements": [],
+  "customData": undefined,
+  "fillStyle": "cross-hatch",
+  "frameId": null,
+  "groupIds": [
+    "1",
+    "2",
+    "3",
+  ],
+  "height": 200,
+  "id": "6",
+  "index": "a5",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 10,
+  "roughness": 2,
+  "roundness": {
+    "type": 3,
+  },
+  "seed": Any<Number>,
+  "strokeColor": "red",
+  "strokeStyle": "dashed",
+  "strokeWidth": 2,
+  "type": "star",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 100,
+  "x": 10,
+  "y": 20,
+}
+`;
+
 exports[`restoreElements > should restore freedraw element correctly 1`] = `
 {
   "angle": 0,

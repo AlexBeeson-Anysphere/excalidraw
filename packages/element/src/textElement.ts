@@ -437,6 +437,9 @@ const VALID_CONTAINER_TYPES = new Set([
   "rectangle",
   "ellipse",
   "diamond",
+  "triangle",
+  "hexagon",
+  "star",
   "arrow",
 ]);
 
@@ -460,6 +463,13 @@ export const computeContainerDimensionForBoundText = (
   }
   if (containerType === "diamond") {
     return 2 * (dimension + padding);
+  }
+  if (
+    containerType === "triangle" ||
+    containerType === "hexagon" ||
+    containerType === "star"
+  ) {
+    return dimension + padding;
   }
   return dimension + padding;
 };
@@ -486,6 +496,18 @@ export const getBoundTextMaxWidth = (
     // Math.round(width / 2) - https://github.com/excalidraw/excalidraw/pull/6265
     return Math.round(width / 2) - BOUND_TEXT_PADDING * 2;
   }
+  if (container.type === "triangle") {
+    return Math.round(width * 0.5) - BOUND_TEXT_PADDING * 2;
+  }
+  if (container.type === "hexagon") {
+    return Math.round(width * 0.7) - BOUND_TEXT_PADDING * 2;
+  }
+  if (container.type === "star") {
+    return (
+      Math.round(Math.min(width, container.height) * 0.35) -
+      BOUND_TEXT_PADDING * 2
+    );
+  }
   return width - BOUND_TEXT_PADDING * 2;
 };
 
@@ -511,6 +533,18 @@ export const getBoundTextMaxHeight = (
     // The height of the largest rectangle inscribed inside a rhombus is
     // Math.round(height / 2) - https://github.com/excalidraw/excalidraw/pull/6265
     return Math.round(height / 2) - BOUND_TEXT_PADDING * 2;
+  }
+  if (container.type === "triangle") {
+    return Math.round(height * 0.5) - BOUND_TEXT_PADDING * 2;
+  }
+  if (container.type === "hexagon") {
+    return Math.round(height * 0.7) - BOUND_TEXT_PADDING * 2;
+  }
+  if (container.type === "star") {
+    return (
+      Math.round(Math.min(container.width, height) * 0.35) -
+      BOUND_TEXT_PADDING * 2
+    );
   }
   return height - BOUND_TEXT_PADDING * 2;
 };

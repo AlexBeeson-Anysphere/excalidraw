@@ -358,6 +358,30 @@ export const EllipseIcon = createIcon(
   tablerIconProps,
 );
 
+export const TriangleIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M12 4l8 16h-16z" />
+  </g>,
+  tablerIconProps,
+);
+
+export const HexagonIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M8 4h8l4 7l-4 7h-8l-4 -7z" />
+  </g>,
+  tablerIconProps,
+);
+
+export const StarIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M12 3l2.9 6.8l7.4 .6l-5.6 4.9l1.7 7.2l-6.4 -3.9l-6.4 3.9l1.7 -7.2l-5.6 -4.9l7.4 -.6z" />
+  </g>,
+  tablerIconProps,
+);
+
 // tabler-icons: arrow-narrow-right
 export const ArrowIcon = createIcon(
   <g strokeWidth="1.5">
