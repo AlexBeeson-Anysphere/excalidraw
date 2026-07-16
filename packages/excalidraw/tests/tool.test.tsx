@@ -1,12 +1,12 @@
 import React from "react";
 
-import { resolvablePromise } from "@excalidraw/common";
+import { KEYS, resolvablePromise } from "@excalidraw/common";
 
 import { Excalidraw } from "../index";
 
 import { getToolbarTools } from "../components/shapes";
 
-import { Pointer } from "./helpers/ui";
+import { Keyboard, Pointer } from "./helpers/ui";
 import { act, render } from "./test-utils";
 
 import type { AppClassProperties, ExcalidrawImperativeAPI } from "../types";
@@ -67,7 +67,47 @@ describe("setActiveTool()", () => {
     expect(h.state.activeTool.type).toBe("custom");
     expect(h.state.activeTool.customType).toBe("comment");
   });
+
+  it("updates lastUsedGenericShape when selecting a closed shape", async () => {
+    expect(h.state.lastUsedGenericShape).toBe("rectangle");
+
+    act(() => {
+      excalidrawAPI.setActiveTool({ type: "star" });
+    });
+
+    expect(h.state.activeTool.type).toBe("star");
+    expect(h.state.lastUsedGenericShape).toBe("star");
+  });
 });
+
+describe("closed-shape keyboard shortcuts", () => {
+  beforeEach(async () => {
+    await render(<Excalidraw handleKeyboardGlobally={true} />);
+  });
+
+  it("keeps R, D, and O shortcuts for rectangle, diamond, and ellipse", async () => {
+    expect(h.state.lastUsedGenericShape).toBe("rectangle");
+
+    act(() => {
+      Keyboard.keyDown(KEYS.D);
+    });
+    expect(h.state.activeTool.type).toBe("diamond");
+    expect(h.state.lastUsedGenericShape).toBe("diamond");
+
+    act(() => {
+      Keyboard.keyDown(KEYS.O);
+    });
+    expect(h.state.activeTool.type).toBe("ellipse");
+    expect(h.state.lastUsedGenericShape).toBe("ellipse");
+
+    act(() => {
+      Keyboard.keyDown(KEYS.R);
+    });
+    expect(h.state.activeTool.type).toBe("rectangle");
+    expect(h.state.lastUsedGenericShape).toBe("rectangle");
+  });
+});
+
 describe("getToolbarTools()", () => {
   const getToolValues = (preferredSelectionTool: "selection" | "lasso") =>
     getToolbarTools({

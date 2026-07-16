@@ -6,11 +6,11 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing s
   "backgroundColor": "#d8f5a2",
   "boundElements": [
     {
-      "id": "id47",
+      "id": "id50",
       "type": "arrow",
     },
     {
-      "id": "id48",
+      "id": "id51",
       "type": "arrow",
     },
   ],
@@ -47,7 +47,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing s
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id48",
+      "id": "id51",
       "type": "arrow",
     },
   ],
@@ -119,7 +119,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing s
   "seed": Any<Number>,
   "startArrowhead": null,
   "startBinding": {
-    "elementId": "id49",
+    "elementId": "id52",
     "fixedPoint": [
       1,
       0.5001,
@@ -206,7 +206,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing s
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id47",
+      "id": "id50",
       "type": "arrow",
     },
   ],
@@ -244,7 +244,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing t
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id50",
+      "id": "id53",
       "type": "arrow",
     },
   ],
@@ -290,7 +290,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing t
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id50",
+      "id": "id53",
       "type": "arrow",
     },
   ],
@@ -335,7 +335,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing t
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id51",
+      "id": "id54",
       "type": "text",
     },
   ],
@@ -401,7 +401,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to existing t
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id50",
+  "containerId": "id53",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -442,7 +442,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id40",
+      "id": "id43",
       "type": "text",
     },
   ],
@@ -450,7 +450,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "elbowed": false,
   "endArrowhead": "arrow",
   "endBinding": {
-    "elementId": "id42",
+    "elementId": "id45",
     "fixedPoint": [
       0,
       0.5001,
@@ -482,7 +482,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "seed": Any<Number>,
   "startArrowhead": null,
   "startBinding": {
-    "elementId": "id41",
+    "elementId": "id44",
     "fixedPoint": [
       1,
       0.5001,
@@ -508,7 +508,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id39",
+  "containerId": "id42",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -549,7 +549,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id39",
+      "id": "id42",
       "type": "arrow",
     },
   ],
@@ -586,7 +586,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to shapes whe
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id39",
+      "id": "id42",
       "type": "arrow",
     },
   ],
@@ -623,7 +623,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id44",
+      "id": "id47",
       "type": "text",
     },
   ],
@@ -631,7 +631,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "elbowed": false,
   "endArrowhead": "arrow",
   "endBinding": {
-    "elementId": "id46",
+    "elementId": "id49",
     "fixedPoint": [
       0,
       0.5001,
@@ -663,7 +663,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "seed": Any<Number>,
   "startArrowhead": null,
   "startBinding": {
-    "elementId": "id45",
+    "elementId": "id48",
     "fixedPoint": [
       1,
       0.5001,
@@ -689,7 +689,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id43",
+  "containerId": "id46",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -731,7 +731,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id43",
+      "id": "id46",
       "type": "arrow",
     },
   ],
@@ -777,7 +777,7 @@ exports[`Test Transform > Test arrow bindings > should bind arrows to text when 
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id43",
+      "id": "id46",
       "type": "arrow",
     },
   ],
@@ -1228,6 +1228,102 @@ exports[`Test Transform > should transform regular shapes 6`] = `
 }
 `;
 
+exports[`Test Transform > should transform regular shapes 7`] = `
+{
+  "angle": 0,
+  "backgroundColor": "transparent",
+  "boundElements": null,
+  "customData": undefined,
+  "fillStyle": "solid",
+  "frameId": null,
+  "groupIds": [],
+  "height": 100,
+  "id": Any<String>,
+  "index": "a6",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 100,
+  "roughness": 1,
+  "roundness": null,
+  "seed": Any<Number>,
+  "strokeColor": "#1e1e1e",
+  "strokeStyle": "solid",
+  "strokeWidth": 2,
+  "type": "triangle",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 200,
+  "x": 100,
+  "y": 550,
+}
+`;
+
+exports[`Test Transform > should transform regular shapes 8`] = `
+{
+  "angle": 0,
+  "backgroundColor": "transparent",
+  "boundElements": null,
+  "customData": undefined,
+  "fillStyle": "solid",
+  "frameId": null,
+  "groupIds": [],
+  "height": 100,
+  "id": Any<String>,
+  "index": "a7",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 100,
+  "roughness": 1,
+  "roundness": null,
+  "seed": Any<Number>,
+  "strokeColor": "#1e1e1e",
+  "strokeStyle": "solid",
+  "strokeWidth": 2,
+  "type": "hexagon",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 200,
+  "x": 300,
+  "y": 550,
+}
+`;
+
+exports[`Test Transform > should transform regular shapes 9`] = `
+{
+  "angle": 0,
+  "backgroundColor": "transparent",
+  "boundElements": null,
+  "customData": undefined,
+  "fillStyle": "solid",
+  "frameId": null,
+  "groupIds": [],
+  "height": 200,
+  "id": Any<String>,
+  "index": "a8",
+  "isDeleted": false,
+  "link": null,
+  "locked": false,
+  "opacity": 100,
+  "roughness": 1,
+  "roundness": null,
+  "seed": Any<Number>,
+  "strokeColor": "#1e1e1e",
+  "strokeStyle": "solid",
+  "strokeWidth": 2,
+  "type": "star",
+  "updated": 1,
+  "version": 2,
+  "versionNonce": Any<Number>,
+  "width": 200,
+  "x": 500,
+  "y": 100,
+}
+`;
+
 exports[`Test Transform > should transform text element 1`] = `
 {
   "angle": 0,
@@ -1316,7 +1412,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id56",
+      "id": "id59",
       "type": "text",
     },
     {
@@ -1359,7 +1455,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id57",
+      "id": "id60",
       "type": "text",
     },
   ],
@@ -1398,7 +1494,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id58",
+      "id": "id61",
       "type": "text",
     },
     {
@@ -1441,7 +1537,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id59",
+      "id": "id62",
       "type": "text",
     },
     {
@@ -1488,7 +1584,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id60",
+      "id": "id63",
       "type": "text",
     },
   ],
@@ -1556,7 +1652,7 @@ exports[`Test Transform > should transform the elements correctly when linear el
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id61",
+      "id": "id64",
       "type": "text",
     },
   ],
@@ -1874,7 +1970,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id29",
+      "id": "id32",
       "type": "text",
     },
   ],
@@ -1926,7 +2022,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id30",
+      "id": "id33",
       "type": "text",
     },
   ],
@@ -1978,7 +2074,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id31",
+      "id": "id34",
       "type": "text",
     },
   ],
@@ -2030,7 +2126,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id32",
+      "id": "id35",
       "type": "text",
     },
   ],
@@ -2082,7 +2178,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id25",
+  "containerId": "id28",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2123,7 +2219,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id26",
+  "containerId": "id29",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2164,7 +2260,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id27",
+  "containerId": "id30",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2206,7 +2302,7 @@ exports[`Test Transform > should transform to labelled arrows when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id28",
+  "containerId": "id31",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2248,7 +2344,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id19",
+      "id": "id22",
       "type": "text",
     },
   ],
@@ -2285,7 +2381,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id20",
+      "id": "id23",
       "type": "text",
     },
   ],
@@ -2322,7 +2418,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id21",
+      "id": "id24",
       "type": "text",
     },
   ],
@@ -2359,7 +2455,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "#fff3bf",
   "boundElements": [
     {
-      "id": "id22",
+      "id": "id25",
       "type": "text",
     },
   ],
@@ -2396,7 +2492,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "transparent",
   "boundElements": [
     {
-      "id": "id23",
+      "id": "id26",
       "type": "text",
     },
   ],
@@ -2433,7 +2529,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "backgroundColor": "#ffec99",
   "boundElements": [
     {
-      "id": "id24",
+      "id": "id27",
       "type": "text",
     },
   ],
@@ -2470,7 +2566,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id13",
+  "containerId": "id16",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2511,7 +2607,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id14",
+  "containerId": "id17",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2553,7 +2649,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id15",
+  "containerId": "id18",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2597,7 +2693,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id16",
+  "containerId": "id19",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2639,7 +2735,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id17",
+  "containerId": "id20",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,
@@ -2682,7 +2778,7 @@ exports[`Test Transform > should transform to text containers when label provide
   "autoResize": true,
   "backgroundColor": "transparent",
   "boundElements": null,
-  "containerId": "id18",
+  "containerId": "id21",
   "customData": undefined,
   "fillStyle": "solid",
   "fontFamily": 5,

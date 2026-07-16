@@ -48,6 +48,18 @@ export const diamondFixture: ExcalidrawElement = {
   ...elementBase,
   type: "diamond",
 };
+export const triangleFixture: ExcalidrawElement = {
+  ...elementBase,
+  type: "triangle",
+};
+export const hexagonFixture: ExcalidrawElement = {
+  ...elementBase,
+  type: "hexagon",
+};
+export const starFixture: ExcalidrawElement = {
+  ...elementBase,
+  type: "star",
+};
 export const rectangleWithLinkFixture: ExcalidrawElement = {
   ...elementBase,
   type: "rectangle",

@@ -34,6 +34,12 @@ import type { AppState } from "@excalidraw/excalidraw/types";
 
 import type { Mutable } from "@excalidraw/common/utility-types";
 
+import {
+  getRegularPolygonGlobalPoints,
+  getRotatedPolygonBounds,
+  deconstructRegularPolygonElement,
+} from "./regularPolygonShapes";
+
 import { generateRoughOptions } from "./shape";
 import { ShapeCache } from "./shape";
 import { LinearElementEditor } from "./linearElementEditor";
@@ -203,6 +209,12 @@ export class ElementBounds {
       const maxX = Math.max(x11, x12, x22, x21);
       const maxY = Math.max(y11, y12, y22, y21);
       bounds = [minX, minY, maxX, maxY];
+    } else if (
+      element.type === "triangle" ||
+      element.type === "hexagon" ||
+      element.type === "star"
+    ) {
+      bounds = getRotatedPolygonBounds(getRegularPolygonGlobalPoints(element));
     } else if (element.type === "ellipse") {
       const w = (x2 - x1) / 2;
       const h = (y2 - y1) / 2;
@@ -363,6 +375,18 @@ export const getElementLineSegments = (
     return [...rotatedSides, ...cornerSegments];
   } else if (element.type === "diamond") {
     const [sides, corners] = deconstructDiamondElement(element);
+    const cornerSegments = corners
+      .map((corner) => getSegmentsOnCurve(corner, center, element.angle))
+      .flat();
+    const rotatedSides = getRotatedSides(sides, center, element.angle);
+
+    return [...rotatedSides, ...cornerSegments];
+  } else if (
+    element.type === "triangle" ||
+    element.type === "hexagon" ||
+    element.type === "star"
+  ) {
+    const [sides, corners] = deconstructRegularPolygonElement(element);
     const cornerSegments = corners
       .map((corner) => getSegmentsOnCurve(corner, center, element.angle))
       .flat();

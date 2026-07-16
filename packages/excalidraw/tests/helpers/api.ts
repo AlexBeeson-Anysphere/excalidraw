@@ -280,9 +280,18 @@ export class API {
     switch (type) {
       case "rectangle":
       case "diamond":
+      case "triangle":
+      case "hexagon":
+      case "star":
       case "ellipse":
         element = newElement({
-          type: type as "rectangle" | "diamond" | "ellipse",
+          type: type as
+            | "rectangle"
+            | "diamond"
+            | "triangle"
+            | "hexagon"
+            | "star"
+            | "ellipse",
           ...base,
         });
         break;

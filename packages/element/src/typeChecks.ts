@@ -183,6 +183,9 @@ export const isBindableElement = (
     (!element.locked || includeLocked === true) &&
     (element.type === "rectangle" ||
       element.type === "diamond" ||
+      element.type === "triangle" ||
+      element.type === "hexagon" ||
+      element.type === "star" ||
       element.type === "ellipse" ||
       element.type === "image" ||
       element.type === "iframe" ||
@@ -236,6 +239,9 @@ export const isTextBindableContainer = (
     (!element.locked || includeLocked === true) &&
     (element.type === "rectangle" ||
       element.type === "diamond" ||
+      element.type === "triangle" ||
+      element.type === "hexagon" ||
+      element.type === "star" ||
       element.type === "ellipse" ||
       isArrowElement(element))
   );
@@ -251,6 +257,9 @@ export const isExcalidrawElement = (
   switch (type) {
     case "text":
     case "diamond":
+    case "triangle":
+    case "hexagon":
+    case "star":
     case "rectangle":
     case "iframe":
     case "embeddable":
@@ -312,7 +321,12 @@ export const isUsingAdaptiveRadius = (type: string) =>
   type === "image";
 
 export const isUsingProportionalRadius = (type: string) =>
-  type === "line" || type === "arrow" || type === "diamond";
+  type === "line" ||
+  type === "arrow" ||
+  type === "diamond" ||
+  type === "triangle" ||
+  type === "hexagon" ||
+  type === "star";
 
 export const canApplyRoundnessTypeToElement = (
   roundnessType: RoundnessType,
@@ -397,6 +411,9 @@ export const isEligibleFrameChildType = (type: ElementOrToolType) => {
   switch (type) {
     case "rectangle":
     case "diamond":
+    case "triangle":
+    case "hexagon":
+    case "star":
     case "ellipse":
     case "arrow":
     case "line":

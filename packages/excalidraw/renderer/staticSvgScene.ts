@@ -147,6 +147,9 @@ const renderElementToSvg = (
     }
     case "rectangle":
     case "diamond":
+    case "triangle":
+    case "hexagon":
+    case "star":
     case "ellipse": {
       const shape = ShapeCache.generateElementShape(element, renderConfig);
       const node = roughSVGDrawWithPrecision(

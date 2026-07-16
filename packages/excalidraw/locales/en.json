@@ -314,6 +314,9 @@
     "image": "Insert image",
     "rectangle": "Rectangle",
     "diamond": "Diamond",
+    "triangle": "Triangle",
+    "hexagon": "Hexagon",
+    "star": "Star",
     "ellipse": "Ellipse",
     "arrow": "Arrow",
     "line": "Line",
@@ -331,11 +334,15 @@
     "hand": "Hand (panning tool)",
     "extraTools": "More tools",
     "mermaidToExcalidraw": "Mermaid to Excalidraw",
-    "convertElementType": "Toggle shape type"
+    "convertElementType": "Toggle shape type",
+    "closedShapes": "Closed shapes"
   },
   "element": {
     "rectangle": "Rectangle",
     "diamond": "Diamond",
+    "triangle": "Triangle",
+    "hexagon": "Hexagon",
+    "star": "Star",
     "ellipse": "Ellipse",
     "arrow": "Arrow",
     "line": "Line",

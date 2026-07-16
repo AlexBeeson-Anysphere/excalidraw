@@ -22,6 +22,7 @@ import {
 
 import {
   deconstructDiamondElement,
+  deconstructRegularPolygonElement,
   deconstructRectanguloidElement,
   elementCenterPoint,
   getDiamondBaseCorners,
@@ -325,10 +326,14 @@ const renderBindingHighlightForBindableElement_simple = (
           context.stroke();
           break;
         case "diamond":
+        case "triangle":
+        case "hexagon":
+        case "star":
           {
-            const [segments, curves] = deconstructDiamondElement(
-              suggestedBinding.element,
-            );
+            const [segments, curves] =
+              suggestedBinding.element.type === "diamond"
+                ? deconstructDiamondElement(suggestedBinding.element)
+                : deconstructRegularPolygonElement(suggestedBinding.element);
 
             // Draw each line segment individually
             segments.forEach((segment) => {
@@ -666,11 +671,14 @@ const renderBindingHighlightForBindableElement_complex = (
           context.stroke();
           break;
         case "diamond":
+        case "triangle":
+        case "hexagon":
+        case "star":
           {
-            const [segments, curves] = deconstructDiamondElement(
-              element,
-              offset,
-            );
+            const [segments, curves] =
+              element.type === "diamond"
+                ? deconstructDiamondElement(element, offset)
+                : deconstructRegularPolygonElement(element, offset);
 
             // Draw each line segment individually
             segments.forEach((segment) => {

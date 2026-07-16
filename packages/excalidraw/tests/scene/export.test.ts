@@ -17,8 +17,11 @@ import * as exportUtils from "../../scene/export";
 import {
   diamondFixture,
   ellipseFixture,
+  hexagonFixture,
   rectangleWithLinkFixture,
+  starFixture,
   textFixture,
+  triangleFixture,
 } from "../fixtures/elementFixture";
 import { API } from "../helpers/api";
 
@@ -66,6 +69,38 @@ describe("exportToSvg", () => {
       null,
     );
 
+    expect(svgElement).toMatchSnapshot();
+  });
+
+  it("exports expanded closed polygon shapes", async () => {
+    const polygonElements = [
+      {
+        ...triangleFixture,
+        height: ELEMENT_HEIGHT,
+        width: ELEMENT_WIDTH,
+        index: "b0" as FractionalIndex,
+      },
+      {
+        ...hexagonFixture,
+        height: ELEMENT_HEIGHT,
+        width: ELEMENT_WIDTH,
+        index: "b1" as FractionalIndex,
+      },
+      {
+        ...starFixture,
+        height: ELEMENT_HEIGHT,
+        width: ELEMENT_WIDTH,
+        index: "b2" as FractionalIndex,
+      },
+    ] as NonDeletedExcalidrawElement[];
+
+    const svgElement = await exportUtils.exportToSvg(
+      polygonElements,
+      DEFAULT_OPTIONS,
+      null,
+    );
+
+    expect(svgElement.querySelector("path")).not.toBeNull();
     expect(svgElement).toMatchSnapshot();
   });
 

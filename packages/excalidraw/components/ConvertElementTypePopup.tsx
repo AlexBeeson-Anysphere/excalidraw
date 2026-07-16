@@ -67,6 +67,9 @@ import type {
   ExcalidrawEllipseElement,
   ExcalidrawLinearElement,
   ExcalidrawRectangleElement,
+  ExcalidrawHexagonElement,
+  ExcalidrawStarElement,
+  ExcalidrawTriangleElement,
   ExcalidrawSelectionElement,
   ExcalidrawTextContainer,
   ExcalidrawTextElementWithContainer,
@@ -84,10 +87,13 @@ import {
   DiamondIcon,
   elbowArrowIcon,
   EllipseIcon,
+  HexagonIcon,
   LineIcon,
   RectangleIcon,
   roundArrowIcon,
   sharpArrowIcon,
+  StarIcon,
+  TriangleIcon,
 } from "./icons";
 
 import type App from "./App";
@@ -101,10 +107,20 @@ type ExcalidrawConvertibleElement =
   | ExcalidrawRectangleElement
   | ExcalidrawDiamondElement
   | ExcalidrawEllipseElement
+  | ExcalidrawTriangleElement
+  | ExcalidrawHexagonElement
+  | ExcalidrawStarElement
   | ExcalidrawLinearElement;
 
 // indicates order of switching
-const GENERIC_TYPES = ["rectangle", "diamond", "ellipse"] as const;
+const GENERIC_TYPES = [
+  "rectangle",
+  "diamond",
+  "ellipse",
+  "triangle",
+  "hexagon",
+  "star",
+] as const;
 // indicates order of switching
 const LINEAR_TYPES = [
   "line",
@@ -303,6 +319,9 @@ const Panel = ({
           ["rectangle", RectangleIcon],
           ["diamond", DiamondIcon],
           ["ellipse", EllipseIcon],
+          ["triangle", TriangleIcon],
+          ["hexagon", HexagonIcon],
+          ["star", StarIcon],
         ]
       : [];
 
@@ -672,6 +691,9 @@ const filterGenericConvetibleElements = (elements: ExcalidrawElement[]) =>
     | ExcalidrawRectangleElement
     | ExcalidrawDiamondElement
     | ExcalidrawEllipseElement
+    | ExcalidrawTriangleElement
+    | ExcalidrawHexagonElement
+    | ExcalidrawStarElement
   >;
 
 const filterLinearConvertibleElements = (elements: ExcalidrawElement[]) =>
@@ -832,7 +854,11 @@ const convertElementType = <
         ...element,
         type: targetType,
         roundness:
-          targetType === "diamond" && element.roundness
+          (targetType === "diamond" ||
+            targetType === "triangle" ||
+            targetType === "hexagon" ||
+            targetType === "star") &&
+          element.roundness
             ? {
                 type: isUsingAdaptiveRadius(targetType)
                   ? ROUNDNESS.ADAPTIVE_RADIUS

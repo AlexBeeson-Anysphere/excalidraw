@@ -145,6 +145,9 @@ export type ToolType =
   | "lasso"
   | "rectangle"
   | "diamond"
+  | "triangle"
+  | "hexagon"
+  | "star"
   | "ellipse"
   | "arrow"
   | "line"
@@ -350,6 +353,13 @@ export interface AppState {
     type: "selection" | "lasso";
     initialized: boolean;
   };
+  lastUsedGenericShape:
+    | "rectangle"
+    | "diamond"
+    | "ellipse"
+    | "triangle"
+    | "hexagon"
+    | "star";
 
   // Pen handling
   penMode: boolean;

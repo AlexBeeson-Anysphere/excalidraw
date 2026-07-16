@@ -82,6 +82,27 @@ describe("Test Transform", () => {
         fillStyle: "cross-hatch",
         strokeWidth: 2,
       },
+      {
+        type: "triangle",
+        x: 100,
+        y: 550,
+        width: 200,
+        height: 100,
+      },
+      {
+        type: "hexagon",
+        x: 300,
+        y: 550,
+        width: 200,
+        height: 100,
+      },
+      {
+        type: "star",
+        x: 500,
+        y: 100,
+        width: 200,
+        height: 200,
+      },
     ];
 
     convertToExcalidrawElements(

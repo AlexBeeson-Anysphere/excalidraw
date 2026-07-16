@@ -93,6 +93,23 @@ export type ExcalidrawDiamondElement = _ExcalidrawElementBase & {
   type: "diamond";
 };
 
+export type ExcalidrawTriangleElement = _ExcalidrawElementBase & {
+  type: "triangle";
+};
+
+export type ExcalidrawHexagonElement = _ExcalidrawElementBase & {
+  type: "hexagon";
+};
+
+export type ExcalidrawStarElement = _ExcalidrawElementBase & {
+  type: "star";
+};
+
+export type ExcalidrawRegularPolygonElement =
+  | ExcalidrawTriangleElement
+  | ExcalidrawHexagonElement
+  | ExcalidrawStarElement;
+
 export type ExcalidrawEllipseElement = _ExcalidrawElementBase & {
   type: "ellipse";
 };
@@ -181,6 +198,9 @@ export type ExcalidrawGenericElement =
   | ExcalidrawSelectionElement
   | ExcalidrawRectangleElement
   | ExcalidrawDiamondElement
+  | ExcalidrawTriangleElement
+  | ExcalidrawHexagonElement
+  | ExcalidrawStarElement
   | ExcalidrawEllipseElement;
 
 export type ExcalidrawFlowchartNodeElement =
@@ -259,6 +279,9 @@ export type ExcalidrawTextElement = _ExcalidrawElementBase &
 export type ExcalidrawBindableElement =
   | ExcalidrawRectangleElement
   | ExcalidrawDiamondElement
+  | ExcalidrawTriangleElement
+  | ExcalidrawHexagonElement
+  | ExcalidrawStarElement
   | ExcalidrawEllipseElement
   | ExcalidrawTextElement
   | ExcalidrawImageElement
@@ -270,6 +293,9 @@ export type ExcalidrawBindableElement =
 export type ExcalidrawTextContainer =
   | ExcalidrawRectangleElement
   | ExcalidrawDiamondElement
+  | ExcalidrawTriangleElement
+  | ExcalidrawHexagonElement
+  | ExcalidrawStarElement
   | ExcalidrawEllipseElement
   | ExcalidrawArrowElement;
 
@@ -443,6 +469,12 @@ export type ExcalidrawLinearElementSubType =
   | "curvedArrow"
   | "elbowArrow";
 
-export type ConvertibleGenericTypes = "rectangle" | "diamond" | "ellipse";
+export type ConvertibleGenericTypes =
+  | "rectangle"
+  | "diamond"
+  | "ellipse"
+  | "triangle"
+  | "hexagon"
+  | "star";
 export type ConvertibleLinearTypes = ExcalidrawLinearElementSubType;
 export type ConvertibleTypes = ConvertibleGenericTypes | ConvertibleLinearTypes;

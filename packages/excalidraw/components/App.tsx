@@ -454,7 +454,7 @@ import { isPointHittingLink } from "./hyperlink/helpers";
 import { MagicIcon, copyIcon, fullscreenIcon } from "./icons";
 import { AppStateObserver, type OnStateChange } from "./AppStateObserver";
 
-import { findShapeByKey } from "./shapes";
+import { findShapeByKey, isGenericClosedShapeType } from "./shapes";
 
 import UnlockPopup from "./UnlockPopup";
 
@@ -5559,6 +5559,10 @@ class App extends React.Component<AppProps, AppState> {
       this.onImageToolbarButtonClick();
     }
 
+    const genericShapeUpdate = isGenericClosedShapeType(nextActiveTool.type)
+      ? { lastUsedGenericShape: nextActiveTool.type }
+      : null;
+
     this.setState((prevState) => {
       const commonResets = {
         snapLines: prevState.snapLines.length ? [] : prevState.snapLines,
@@ -5578,6 +5582,7 @@ class App extends React.Component<AppProps, AppState> {
         return {
           ...prevState,
           ...commonResets,
+          ...(genericShapeUpdate ?? {}),
           activeTool: nextActiveTool,
           ...(keepSelection
             ? {}
@@ -5592,6 +5597,7 @@ class App extends React.Component<AppProps, AppState> {
         return {
           ...prevState,
           ...commonResets,
+          ...(genericShapeUpdate ?? {}),
           activeTool: nextActiveTool,
           selectedElementIds: makeNextSelectedElementIds({}, prevState),
           selectedGroupIds: makeNextSelectedElementIds({}, prevState),
@@ -5602,6 +5608,7 @@ class App extends React.Component<AppProps, AppState> {
       return {
         ...prevState,
         ...commonResets,
+        ...(genericShapeUpdate ?? {}),
         activeTool: nextActiveTool,
       };
     });
@@ -9495,6 +9502,9 @@ class App extends React.Component<AppProps, AppState> {
       | "selection"
       | "rectangle"
       | "diamond"
+      | "triangle"
+      | "hexagon"
+      | "star"
       | "ellipse"
       | "iframe"
       | "embeddable",
